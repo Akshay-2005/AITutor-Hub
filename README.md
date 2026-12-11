@@ -84,7 +84,14 @@ The chatbot uses the OpenAI API to provide intelligent responses about AI/ML top
 1. Get your OpenAI API key
 2. Set up a backend server to handle API requests (to secure your API key)
 3. Update the `OPENAI_API_ENDPOINT` in `scripts/chatbot.js`
+## ☁️ AWS Deployment & Cloud Architecture
 
+This application was deployed and tested on **Amazon Web Services (AWS)** using a modular cloud setup:
+
+- **Compute (Amazon EC2):** Hosted the application server on an Ubuntu Linux EC2 (`t2.micro`) instance configured with Node.js/runtime dependencies, environment variables, and **Nginx** as a reverse proxy.
+- **Networking & Security (VPC & Security Groups):** Configured inbound/outbound Security Group rules allowing HTTP (Port 80) and HTTPS (Port 443) traffic while restricting SSH (Port 22) access to authorized IP addresses.
+- **Identity & Access Management (AWS IAM):** Created least-privilege IAM roles and policies for secure service interactions without hardcoding AWS credentials in the codebase.
+- **Storage & Monitoring (Amazon S3 & CloudWatch):** Configured an S3 bucket for static assets/logs and monitored instance health and request metrics via CloudWatch.
 ## Contributing
 
 1. Fork the repository
